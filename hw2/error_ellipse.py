@@ -2,11 +2,12 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.linalg import sqrtm
 
+rng = np.random.default_rng()
+
 def in_ellipse(x, mu, cov, p=0.95):
     return (x - mu).T @ np.linalg.inv(cov) @ (x - mu) <= -2 * np.log(1 - p)
 
 def samples(mu, cov):
-    rng = np.random.default_rng()
     return rng.multivariate_normal(mu, cov, size=1000)
 
 def plot_error_ellipse(mu, cov, p=0.95):
